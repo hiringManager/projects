@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11110f" />
+  <meta name="color-scheme" content="dark" />
+  <meta
+    name="description"
+    content="Live projects by JD — music tools, language lessons, tiny desktops, and web experiments, all built in the open."
+  />
+  <meta property="og:title" content="JD — Live projects" />
+  <meta
+    property="og:description"
+    content="Music tools, language lessons, tiny desktops, and web experiments by JD. All live on GitHub Pages."
+  />
+  <meta property="og:type" content="website" />
+  <title>JD — Live projects</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <style>html, body { background: #11110f; color: #f2f0e9; }</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/projects.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span class="brand-word"><span id="brand-name">JD</span><span class="brand-sub">live projects</span></span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <p class="header-sync" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="sync-label">syncing with GitHub</span>
+      </p>
+      <a class="nav-link" href="https://github.com/hiringManager" target="_blank" rel="noopener">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh projects">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M16.2 6.3A7 7 0 1 0 17 10" />
+          <path d="M16.3 2.7v3.8h-3.8" />
+        </svg>
+        <span>Refresh</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="profile-line reveal">
+        <img
+          class="profile-avatar"
+          id="profile-avatar"
+          src="https://github.com/hiringManager.png?size=160"
+          alt=""
+          width="36"
+          height="36"
+          decoding="async"
+        />
+        <p class="eyebrow" id="profile-eyebrow">JD · Alabama / Arkansas</p>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        I build what I'm
+        <span><em>curious about.</em></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-intro">
+          Music tools, language lessons, tiny desktops, Linux rabbit holes, and a castle siege
+          or two. I've been making things in the open on GitHub since 2020 — this is the live
+          index of the ones that made it onto the web.
+        </p>
+
+        <div class="hero-meta" aria-label="GitHub profile and index stats">
+          <p><span id="stat-pages">00</span> live projects</p>
+          <p><span id="stat-repos">00</span> public repos</p>
+          <p>Since <span id="stat-since">2020</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Projects</h2>
+        <p>Updates automatically as new Pages sites are added.</p>
+      </div>
+
+      <div class="projects" id="project-list" aria-live="polite" aria-busy="true">
+        <div class="project-skeleton" aria-hidden="true">
+          <div class="skeleton-copy">
+            <span class="skeleton-block skeleton-label"></span>
+            <span class="skeleton-block skeleton-title"></span>
+            <span class="skeleton-block skeleton-title short"></span>
+            <span class="skeleton-block skeleton-text"></span>
+            <span class="skeleton-block skeleton-text short"></span>
+          </div>
+          <div class="skeleton-screen"></div>
+        </div>
+      </div>
+
+      <p class="empty-state" id="empty-state" hidden>
+        Nothing live yet. Publish a GitHub Pages site and refresh this page.
+      </p>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-person">
+        <img
+          src="https://github.com/hiringManager.png?size=80"
+          alt=""
+          width="32"
+          height="32"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>Made by <a id="footer-name" href="https://github.com/hiringManager" target="_blank" rel="noopener">JD</a></span>
+      </div>
+      <p>
+        <a id="profile-blog" href="https://www.youtube.com/iusegentoobtw" target="_blank" rel="noopener">YouTube ↗</a>
+        · Synced from GitHub · <span id="footer-year">2026</span>
+        · <a href="#top">Back to top ↑</a>
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-message">Projects refreshed.</span>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">
+      This index needs JavaScript to load projects from GitHub.
+      You can still <a href="https://github.com/hiringManager?tab=repositories">browse the repositories on GitHub</a>.
+    </div>
+  </noscript>
+</body>
+</html>
