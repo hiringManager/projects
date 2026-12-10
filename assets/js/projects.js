@@ -9,6 +9,10 @@ window.PORTFOLIO_CONFIG = {
   user: "hiringManager",
   excludeRepos: ["hiringManager.github.io", "projects"],
 
+  // Pinned projects stay at the top, in this order. Everything else is
+  // sorted by the most recent push. Remove a name to unpin it.
+  pinned: ["zdravo", "private-investigator-licensing"],
+
   profile: {
     name: "JD",
     location: "Alabama / Arkansas",
@@ -19,39 +23,45 @@ window.PORTFOLIO_CONFIG = {
   },
 
   curated: {
+    "bansuri-studio": {
+      title: "Bansuri Studio",
+      summary:
+        "An interactive fingering and scale studio for the bansuri flute. Chart 6- and 7-hole fingerings, wander through thaats and ragas, and hear every note on the built-in synth."
+    },
+
     "defend-your-castle": {
       title: "Defend Your Castle",
       screenshot: "assets/images/defend-your-castle.gif",
       summary:
-        "An arcade-style castle defense game built around that old flash-game itch: click and hold to crush waves of stickmen, chain combos, sweep up loot, and pour it into a 50-node upgrade tree. Bosses, abilities, and a legacy mode keep each siege going."
+        "An arcade castle-defense game with that old flash-game itch: crush waves of stickmen, chain combos, sweep up loot, and pour it into a 50-node upgrade tree. Bosses, abilities, and a legacy mode keep each siege going."
     },
 
     "private-investigator-licensing": {
       title: "PI Academy",
       screenshot: "assets/images/private-investigator-licensing.gif",
       summary:
-        "A complete, self-paced private investigator curriculum covering legal foundations, case management, surveillance, interviews, records research, digital investigations, and the business side of an investigative practice. It includes lesson quizzes, a state-by-state licensing directory, field-ready forms, and progress saved in the browser."
+        "A self-paced private investigator curriculum covering legal foundations, case management, surveillance, interviews, records research, digital investigations, and the business side of the trade. Includes lesson quizzes, a state-by-state licensing directory, field-ready forms, and browser-saved progress."
     },
 
     "chord-generator": {
       title: "Harmoniq",
       screenshot: "assets/images/harmoniq.gif",
       summary:
-        "An experimental harmonic workbench for people who like to poke at music theory. Build progressions on a circle of fifths, branch into new keys, audition chord voicings, and sketch melodies with a built-in synth — then drop a beat underneath it all."
+        "An experimental harmonic workbench for poking at music theory: build progressions on a circle of fifths, branch into new keys, audition voicings, sketch melodies with the built-in synth, then drop a beat underneath."
     },
 
     "zdravo": {
       title: "Zdravo",
       screenshot: "assets/images/zdravo.gif",
       summary:
-        "A Duolingo-style Serbian course that teaches both Latinica and Ćirilica. Follow a winding skill path, collect XP and hearts, keep a streak alive, and switch scripts — or show both at once — while learning practical, everyday phrases."
+        "A Duolingo-style Serbian course that teaches both Latinica and Ćirilica. Follow a winding skill path, collect XP and hearts, keep a streak alive, and switch scripts while learning everyday phrases."
     },
 
     "launcher": {
       title: "Launcher",
       screenshot: "assets/images/launcher.gif",
       summary:
-        "A browser start page disguised as a tiny desktop. Keep notes, tasks, and a pomodoro timer close at hand, launch the apps you use every day, and redecorate the whole scene with changing skies, weather, and waves."
+        "A browser start page disguised as a tiny desktop: keep notes, tasks, and a pomodoro timer close at hand, launch your everyday apps, and redecorate the scene with changing skies, weather, and waves."
     }
   },
 

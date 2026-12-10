@@ -231,12 +231,41 @@
     };
   };
 
-  const sortProjects = (projects) =>
-    projects.sort((a, b) => {
+  const applyCurated = (project) => {
+    const override = curated[project.repoName] || curated[project.id] || {};
+    const merged = { ...project };
+
+    if (override.title) merged.title = override.title;
+    if (override.summary) {
+      merged.summary = override.summary;
+      merged.summaryNeedsHelp = false;
+    }
+    if (override.screenshot) merged.screenshot = override.screenshot;
+    if (override.url) merged.liveUrl = safeUrl(override.url);
+
+    return merged;
+  };
+
+  const sortProjects = (projects) => {
+    const pinned = (Array.isArray(cfg.pinned) ? cfg.pinned : []).map((name) =>
+      String(name).toLowerCase()
+    );
+
+    return projects.sort((a, b) => {
+      const aPin = pinned.indexOf(String(a.repoName || a.id).toLowerCase());
+      const bPin = pinned.indexOf(String(b.repoName || b.id).toLowerCase());
+
+      if (aPin !== -1 || bPin !== -1) {
+        if (aPin === -1) return 1;
+        if (bPin === -1) return -1;
+        return aPin - bPin;
+      }
+
       const aTime = a.pushedAt ? new Date(a.pushedAt).getTime() : 0;
       const bTime = b.pushedAt ? new Date(b.pushedAt).getTime() : 0;
       return bTime - aTime;
     });
+  };
 
   const fetchProjects = async () => {
     const controller = new AbortController();
@@ -343,40 +372,20 @@
     const number = pad(index + 1);
     const fallbackInitial = (project.title.match(/[A-Za-z0-9]/) || ["h"])[0].toUpperCase();
     const imageLoading = index < 4 ? "eager" : "lazy";
+    const updatedLabel = project.pushedAt ? `updated ${formatRelative(project.pushedAt)}` : "live";
 
     return `
       <article
-        class="project"
+        class="project${index === 0 ? " is-featured" : ""}"
         data-repo="${escapeHTML(project.repoName)}"
         aria-labelledby="project-title-${index}"
       >
-        <div class="project-copy">
-          <div class="project-meta">
-            <span class="project-number">${number}</span>
-            <span class="project-live">
-              <span class="status-dot" aria-hidden="true"></span>
-              live
-            </span>
-          </div>
-
-          <h3 class="project-title" id="project-title-${index}">${escapeHTML(project.title)}</h3>
-          <p class="project-summary" data-summary-for="${escapeHTML(project.repoName)}">${escapeHTML(project.summary)}</p>
-
-          <div class="project-links">
-            <a class="project-link project-link-primary" href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener">
-              Visit site <span aria-hidden="true">↗</span>
-            </a>
-            <a class="project-link" href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener">
-              Source <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-
         <a
           class="project-visual"
           href="${escapeHTML(project.liveUrl)}"
           target="_blank"
           rel="noopener"
+          aria-label="Open ${escapeHTML(project.title)} (live site)"
         >
           <div class="project-screen">
             <div class="screenshot-fallback" aria-hidden="true">
@@ -398,6 +407,32 @@
             />
           </div>
         </a>
+
+        <div class="project-copy">
+          <div class="project-meta">
+            <span class="project-number">${number}</span>
+            <span class="project-updated" title="Most recently updated projects come first">
+              <span class="status-dot" aria-hidden="true"></span>
+              ${escapeHTML(updatedLabel)}
+            </span>
+          </div>
+
+          <h3 class="project-title" id="project-title-${index}">
+            <a class="project-title-link" href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener">
+              ${escapeHTML(project.title)}<span class="project-title-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          <p class="project-summary" data-summary-for="${escapeHTML(project.repoName)}">${escapeHTML(project.summary)}</p>
+
+          <div class="project-links">
+            <a class="project-link project-link-primary" href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener">
+              Open live site <span aria-hidden="true">↗</span>
+            </a>
+            <a class="project-link" href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener">
+              View source <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </article>`;
   };
 
@@ -484,8 +519,8 @@
   };
 
   const applyProjects = (projects) => {
-    state.projects = projects;
-    renderProjects(projects);
+    state.projects = sortProjects(projects);
+    renderProjects(state.projects);
     updateSyncUi();
   };
 
@@ -527,6 +562,39 @@
     return summary.length > 260 ? `${summary.slice(0, 257).trim()}…` : summary;
   };
 
+  const fetchReadme = async (repoName) => {
+    try {
+      const response = await fetch(
+        `https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repoName)}/readme`,
+        {
+          cache: "no-store",
+          headers: {
+            Accept: "application/vnd.github.raw",
+            "X-GitHub-Api-Version": "2022-11-28"
+          }
+        }
+      );
+      if (response.ok) return await response.text();
+    } catch {
+      // Fall through to the raw host below.
+    }
+
+    // raw.githubusercontent.com is not subject to the API rate limit.
+    for (const name of ["README.md", "readme.md", "README.markdown"]) {
+      try {
+        const response = await fetch(
+          `https://raw.githubusercontent.com/${encodeURIComponent(user)}/${encodeURIComponent(repoName)}/HEAD/${name}`,
+          { cache: "no-store" }
+        );
+        if (response.ok) return await response.text();
+      } catch {
+        // Try the next filename.
+      }
+    }
+
+    return "";
+  };
+
   const enrichMissingSummaries = async (projects) => {
     const needy = projects.filter((project) => project.summaryNeedsHelp);
     if (!needy.length) return;
@@ -534,18 +602,7 @@
     await Promise.all(
       needy.map(async (project) => {
         try {
-          const response = await fetch(
-            `https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(project.repoName)}/readme`,
-            {
-              cache: "no-store",
-              headers: {
-                Accept: "application/vnd.github.raw",
-                "X-GitHub-Api-Version": "2022-11-28"
-              }
-            }
-          );
-          if (!response.ok) return;
-          const summary = cleanReadme(await response.text());
+          const summary = cleanReadme(await fetchReadme(project.repoName));
           if (!summary) return;
 
           project.summary = summary;
@@ -668,10 +725,11 @@
     if (cached) {
       if (cached.profile) applyProfile(cached.profile);
       if (cached.projects.length) {
-        state.projects = cached.projects;
+        const cachedProjects = cached.projects.map(applyCurated);
+        state.projects = cachedProjects;
         state.lastSync = cached.savedAt;
         state.fromCache = true;
-        applyProjects(cached.projects);
+        applyProjects(cachedProjects);
       }
     }
 

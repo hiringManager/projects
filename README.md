@@ -36,7 +36,15 @@ curated: {
 }
 ```
 
-You can also skip the config: save an animated preview as `assets/images/<repo-name>.gif` and it will be picked up automatically. Anything else falls back to the repository name, description or README, and a live screenshot from [Microlink](https://microlink.io).
+You can also skip the config: save an animated preview as `assets/images/<repo-name>.gif` and it will be picked up automatically. Anything else falls back to the repository name, description or README, and a live screenshot from [Microlink](https://microlink.io) — or, if those fail too, an animated placeholder so every card still moves.
+
+To keep specific projects at the top of the index regardless of their last update, list their repository names in `pinned` inside `assets/js/projects.js`:
+
+```js
+pinned: ["zdravo", "private-investigator-licensing"]
+```
+
+Pinned projects appear in that order; everything else is sorted by most recent push.
 
 ## Local preview
 
