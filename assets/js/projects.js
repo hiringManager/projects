@@ -25,8 +25,16 @@ window.PORTFOLIO_CONFIG = {
   curated: {
     "bansuri-studio": {
       title: "Bansuri Studio",
+      screenshot: "assets/images/bansuri-studio.gif",
       summary:
-        "An interactive fingering and scale studio for the bansuri flute. Chart 6- and 7-hole fingerings, wander through thaats and ragas, and hear every note on the built-in synth."
+        "A two-in-one bansuri workspace: Sargam Studio turns MusicXML sheet music into sargam notation with live playback, and the flute studio charts 6- and 7-hole fingerings across thaats and ragas with a built-in synth."
+    },
+
+    "bansuri-sadhana": {
+      title: "Bansuri Sadhana",
+      screenshot: "assets/images/bansuri-sadhana.gif",
+      summary:
+        "A complete, playable course in the Indian bamboo flute: ten modules from holding the instrument and first notes through sargam, techniques, 42 ragas, ten talas, a practice room, repertoire and reference, with every musical example synthesized live in the browser."
     },
 
     "defend-your-castle": {
