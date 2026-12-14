@@ -62,6 +62,13 @@ window.PORTFOLIO_CONFIG = {
       screenshot: "assets/images/launcher.gif",
       summary:
         "A browser start page disguised as a tiny desktop: keep notes, tasks, and a pomodoro timer close at hand, launch your everyday apps, and redecorate the scene with changing skies, weather, and waves."
+    },
+
+    "cadence": {
+      title: "Cadence",
+      screenshot: "assets/images/cadence.gif",
+      summary:
+        "An interactive, offline-first music theory guide that goes from the musical alphabet to jazz harmony, chromatic harmony, counterpoint and music history. Every notation example is clickable sheet music, and every concept can be heard."
     }
   },
 
