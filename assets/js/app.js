@@ -34,7 +34,9 @@
     toast: document.getElementById("toast"),
     toastMessage: document.getElementById("toast-message"),
     emptyState: document.getElementById("empty-state"),
-    footerYear: document.getElementById("footer-year")
+    footerYear: document.getElementById("footer-year"),
+    tickerTrack: document.getElementById("ticker-track"),
+    hero: document.querySelector(".hero")
   };
 
   let toastTimer = null;
@@ -470,11 +472,11 @@
     if (!revealObserver) {
       revealObserver = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            }
+          entries.forEach((entry, index) => {
+            if (!entry.isIntersecting) return;
+            revealObserver.unobserve(entry.target);
+            const delay = reducedMotion ? 0 : Math.min(index * 70, 350);
+            window.setTimeout(() => entry.target.classList.add("is-visible"), delay);
           });
         },
         { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
@@ -486,10 +488,21 @@
     });
   };
 
+  const renderTicker = (projects) => {
+    const track = elements.tickerTrack;
+    if (!track) return;
+    const titles = projects.map((project) => project.title);
+    if (!titles.length) return;
+    const strip = titles.map((title) => `<span>${escapeHTML(title)}</span>`).join("");
+    track.innerHTML = strip + strip;
+    track.parentElement.hidden = false;
+  };
+
   const renderProjects = (projects) => {
     elements.emptyState.hidden = projects.length > 0;
     elements.projectList.setAttribute("aria-busy", "false");
     elements.projectList.innerHTML = projects.map(renderProject).join("");
+    renderTicker(projects);
     bindScreenshotFallbacks();
     observeCards();
   };
@@ -688,6 +701,46 @@
      Events
      --------------------------------------------------------- */
 
+  const bindScrollProgress = () => {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const value = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      document.documentElement.style.setProperty("--scroll", `${value.toFixed(2)}%`);
+      ticking = false;
+    };
+    const request = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request, { passive: true });
+    update();
+  };
+
+  const bindHeroGlow = () => {
+    const hero = elements.hero;
+    if (!hero || reducedMotion || !window.matchMedia("(hover: hover)").matches) return;
+
+    let frame = null;
+    hero.addEventListener(
+      "pointermove",
+      (event) => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(() => {
+          const rect = hero.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+          const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+          hero.style.setProperty("--mx", `${x.toFixed(1)}%`);
+          hero.style.setProperty("--my", `${y.toFixed(1)}%`);
+          frame = null;
+        });
+      },
+      { passive: true }
+    );
+  };
+
   const bindEvents = () => {
     elements.refreshButton.addEventListener("click", () => {
       loadProjects({ manual: true });
@@ -720,6 +773,8 @@
     elements.footerYear.textContent = new Date().getFullYear();
     applyProfile(cfg.profile || {});
     bindEvents();
+    bindScrollProgress();
+    bindHeroGlow();
 
     const cached = readCache();
     if (cached) {
