@@ -62,7 +62,7 @@ window.PORTFOLIO_CONFIG = {
       title: "Zdravo",
       screenshot: "assets/images/zdravo.gif",
       summary:
-        "A Duolingo-style Serbian course that teaches both Latinica and Ćirilica. Follow a winding skill path, collect XP and hearts, keep a streak alive, and switch scripts while learning everyday phrases."
+        "A two-way Serbian language trainer: practice Serbian to English and English to Serbian, switching between Latinica and Ćirilica as you go."
     },
 
     "launcher": {
