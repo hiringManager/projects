@@ -252,20 +252,29 @@
       String(name).toLowerCase()
     );
 
-    return projects.sort((a, b) => {
-      const aPin = pinned.indexOf(String(a.repoName || a.id).toLowerCase());
-      const bPin = pinned.indexOf(String(b.repoName || b.id).toLowerCase());
+    const pinnedProjects = [];
+    const rest = [];
 
-      if (aPin !== -1 || bPin !== -1) {
-        if (aPin === -1) return 1;
-        if (bPin === -1) return -1;
-        return aPin - bPin;
-      }
-
-      const aTime = a.pushedAt ? new Date(a.pushedAt).getTime() : 0;
-      const bTime = b.pushedAt ? new Date(b.pushedAt).getTime() : 0;
-      return bTime - aTime;
+    projects.forEach((project) => {
+      const name = String(project.repoName || project.id).toLowerCase();
+      if (pinned.includes(name)) pinnedProjects.push(project);
+      else rest.push(project);
     });
+
+    pinnedProjects.sort(
+      (a, b) =>
+        pinned.indexOf(String(a.repoName || a.id).toLowerCase()) -
+        pinned.indexOf(String(b.repoName || b.id).toLowerCase())
+    );
+
+    // Fisher-Yates shuffle: everything except the pinned projects changes
+    // order on every page load.
+    for (let i = rest.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+
+    return [...pinnedProjects, ...rest];
   };
 
   const fetchProjects = async () => {
@@ -412,7 +421,7 @@
         <div class="project-copy">
           <div class="project-meta">
             <span class="project-number">${number}</span>
-            <span class="project-updated" title="Most recently updated projects come first">
+            <span class="project-updated" title="Last updated">
               <span class="status-dot" aria-hidden="true"></span>
               ${escapeHTML(updatedLabel)}
             </span>
