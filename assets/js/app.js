@@ -35,7 +35,6 @@
     toastMessage: document.getElementById("toast-message"),
     emptyState: document.getElementById("empty-state"),
     footerYear: document.getElementById("footer-year"),
-    tickerTrack: document.getElementById("ticker-track"),
     hero: document.querySelector(".hero")
   };
 
@@ -488,21 +487,10 @@
     });
   };
 
-  const renderTicker = (projects) => {
-    const track = elements.tickerTrack;
-    if (!track) return;
-    const titles = projects.map((project) => project.title);
-    if (!titles.length) return;
-    const strip = titles.map((title) => `<span>${escapeHTML(title)}</span>`).join("");
-    track.innerHTML = strip + strip;
-    track.parentElement.hidden = false;
-  };
-
   const renderProjects = (projects) => {
     elements.emptyState.hidden = projects.length > 0;
     elements.projectList.setAttribute("aria-busy", "false");
     elements.projectList.innerHTML = projects.map(renderProject).join("");
-    renderTicker(projects);
     bindScreenshotFallbacks();
     observeCards();
   };
