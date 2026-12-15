@@ -84,6 +84,13 @@ window.PORTFOLIO_CONFIG = {
       screenshot: "assets/images/enclosure-trainer.gif",
       summary:
         "A chromatic-enclosure practice trainer for chord tones: surround any chord, inversion or progression, with a sampled piano, backing tracks, wait-for-me checking from keyboard, MIDI or mic, ear quizzes, a practice log and MIDI export."
+    },
+
+    "sales-academy": {
+      title: "Sales Academy",
+      screenshot: "assets/images/sales-academy.gif",
+      summary:
+        "A practice studio for modern sellers: 86 lessons, 18 simulations, 80 objection plays, flashcards, drills and a capstone, built around the psychology, questions, objections and close of real sales conversations."
     }
   },
 
