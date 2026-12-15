@@ -77,6 +77,13 @@ window.PORTFOLIO_CONFIG = {
       screenshot: "assets/images/cadence.gif",
       summary:
         "An interactive, offline-first music theory guide that goes from the musical alphabet to jazz harmony, chromatic harmony, counterpoint and music history. Every notation example is clickable sheet music, and every concept can be heard."
+    },
+
+    "enclosure-trainer": {
+      title: "Surround",
+      screenshot: "assets/images/enclosure-trainer.gif",
+      summary:
+        "A chromatic-enclosure practice trainer for chord tones: surround any chord, inversion or progression, with a sampled piano, backing tracks, wait-for-me checking from keyboard, MIDI or mic, ear quizzes, a practice log and MIDI export."
     }
   },
 
