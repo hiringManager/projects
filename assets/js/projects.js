@@ -11,7 +11,7 @@ window.PORTFOLIO_CONFIG = {
 
   // Pinned projects stay at the top of their section, in this order.
   // Everything else is shuffled on every load. Remove a name to unpin it.
-  pinned: ["zdravo"],
+  pinned: ["zdravo", "cadence"],
 
   profile: {
     name: "JD",

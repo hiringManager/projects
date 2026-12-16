@@ -508,9 +508,10 @@ body.is-ready .hero-meta {
 
 .project-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   margin-bottom: 16px;
   color: var(--muted);
   font-family: var(--font-mono);
@@ -541,7 +542,8 @@ body.is-ready .hero-meta {
 }
 
 .project-title {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
   font-size: clamp(24px, 2.5vw, 32px);
   font-weight: 500;
   letter-spacing: -0.06em;
@@ -589,8 +591,9 @@ body.is-ready .hero-meta {
 
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 22px;
+  gap: 10px 22px;
   margin-top: auto;
   padding-top: 22px;
 }
@@ -1351,9 +1354,10 @@ body.is-ready .section-heading::after {
 
 .project-group-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 20px;
+  gap: 6px 20px;
   margin-bottom: clamp(18px, 2vw, 26px);
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
