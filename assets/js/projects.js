@@ -9,8 +9,8 @@ window.PORTFOLIO_CONFIG = {
   user: "hiringManager",
   excludeRepos: ["hiringManager.github.io", "projects"],
 
-  // Pinned projects stay at the top, in this order. Everything else is
-  // shuffled on every load. Remove a name to unpin it.
+  // Pinned projects stay at the top of their section, in this order.
+  // Everything else is shuffled on every load. Remove a name to unpin it.
   pinned: ["zdravo"],
 
   profile: {

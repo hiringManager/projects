@@ -225,6 +225,7 @@
       title: override.title || humanize(repo.name),
       summary,
       summaryNeedsHelp: !override.summary && !hasDescription,
+      category: classifyCategory(repo.name, summary),
       screenshot:
         override.screenshot || `assets/images/${encodeURIComponent(repo.name)}.gif`,
       screenshotFallback: makeScreenshotUrl(liveUrl),
@@ -242,6 +243,7 @@
       merged.summaryNeedsHelp = false;
     }
     if (override.screenshot) merged.screenshot = override.screenshot;
+    merged.category = classifyCategory(merged.repoName, merged.summary);
     if (override.url) merged.liveUrl = safeUrl(override.url);
 
     return merged;
@@ -378,7 +380,61 @@
      Rendering
      --------------------------------------------------------- */
 
-  const renderProject = (project, index) => {
+  // Automatic type detection from the repo name and description.
+  // First matching rule wins, so the more specific types come first.
+  const CATEGORY_RULES = [
+    {
+      name: "Music",
+      pattern:
+        /(music|musical|chord|harmon|bansuri|flute|sargam|raga|taal|tala|swara|cadence|surround|enclosure|piano|synth|rhythm|notation|scale|audio|song|melody|jazz|improvis|tanpura|tabla)/i
+    },
+    {
+      name: "Language",
+      pattern:
+        /(language|serbian|latinica|ćirilica|cirilica|cyrillic|translat|vocab|grammar|phrase|word|zdravo)/i
+    },
+    {
+      name: "Games",
+      pattern: /(game|gaming|castle|siege|arcade|rpg|godot|unity|player)/i
+    },
+    {
+      name: "Learning",
+      pattern:
+        /(academy|course|curriculum|lesson|learn|guide|tutorial|training|trainer|licens|sales|seller|selling|study|education|quiz|practice|drill)/i
+    },
+    {
+      name: "Desktop",
+      pattern:
+        /(desktop|launcher|start page|widget|window|tui|terminal|shell|dashboard|workspace)/i
+    }
+  ];
+
+  const CATEGORY_ORDER = ["Music", "Language", "Learning", "Games", "Desktop", "Other"];
+
+  const classifyCategory = (name = "", summary = "") => {
+    const text = `${name} ${summary}`;
+    const rule = CATEGORY_RULES.find((entry) => entry.pattern.test(text));
+    return rule ? rule.name : "Other";
+  };
+
+  const groupProjects = (projects) => {
+    const groups = new Map();
+
+    projects.forEach((project) => {
+      const category = project.category || "Other";
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(project);
+    });
+
+    return [...groups.entries()]
+      .sort((a, b) => {
+        if (b[1].length !== a[1].length) return b[1].length - a[1].length;
+        return CATEGORY_ORDER.indexOf(a[0]) - CATEGORY_ORDER.indexOf(b[0]);
+      })
+      .map(([category, items]) => ({ category, projects: items }));
+  };
+
+  const renderProject = (project, index, featured = false) => {
     const number = pad(index + 1);
     const fallbackInitial = (project.title.match(/[A-Za-z0-9]/) || ["h"])[0].toUpperCase();
     const imageLoading = index < 4 ? "eager" : "lazy";
@@ -386,9 +442,9 @@
 
     return `
       <article
-        class="project${index === 0 ? " is-featured" : ""}"
+        class="project${featured ? " is-featured" : ""}"
         data-repo="${escapeHTML(project.repoName)}"
-        aria-labelledby="project-title-${index}"
+        aria-labelledby="project-title-${index}-${escapeHTML(project.repoName)}"
       >
         <a
           class="project-visual"
@@ -427,7 +483,7 @@
             </span>
           </div>
 
-          <h3 class="project-title" id="project-title-${index}">
+          <h3 class="project-title" id="project-title-${index}-${escapeHTML(project.repoName)}">
             <a class="project-title-link" href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noopener">
               ${escapeHTML(project.title)}<span class="project-title-arrow" aria-hidden="true">↗</span>
             </a>
@@ -499,7 +555,26 @@
   const renderProjects = (projects) => {
     elements.emptyState.hidden = projects.length > 0;
     elements.projectList.setAttribute("aria-busy", "false");
-    elements.projectList.innerHTML = projects.map(renderProject).join("");
+
+    let cardIndex = 0;
+    elements.projectList.innerHTML = groupProjects(projects)
+      .map((group) => {
+        const headingId = `group-${group.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+        const cards = group.projects
+          .map((project, index) => renderProject(project, index, cardIndex++ === 0))
+          .join("");
+
+        return `
+          <section class="project-group" aria-labelledby="${headingId}">
+            <div class="project-group-heading">
+              <h3 id="${headingId}">${escapeHTML(group.category)}</h3>
+              <span>${pad(group.projects.length)} ${group.projects.length === 1 ? "project" : "projects"}</span>
+            </div>
+            <div class="projects">${cards}</div>
+          </section>`;
+      })
+      .join("");
+
     bindScreenshotFallbacks();
     observeCards();
   };

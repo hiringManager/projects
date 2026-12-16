@@ -1334,3 +1334,42 @@ body.is-ready .section-heading::after {
     min-height: 460px;
   }
 }
+
+/* ---------- project groups ---------- */
+
+.project-groups {
+  display: block;
+}
+
+.project-group {
+  margin-bottom: clamp(44px, 6vh, 72px);
+}
+
+.project-group:last-child {
+  margin-bottom: 0;
+}
+
+.project-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(18px, 2vw, 26px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-group-heading h3 {
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.project-group-heading span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
